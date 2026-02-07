@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>amarclub17.com</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html, body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+/* Full screen container */
+.screen{
+    position:relative;
+    width:100vw;
+    height:100vh;
+    background-position:center;
+    background-size:cover;
+    background-repeat:no-repeat;
+}
+
+/* Center click area */
+.center-click{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    width:220px;
+    height:220px;
+    cursor:pointer;
+    /* debug চাইলে নিচের লাইন চালু করো */
+    /* background: rgba(255,0,0,0.25); */
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen" id="screen">
+    <div class="center-click" onclick="showSecondImage()"></div>
+</div>
+
+<script>
+// Cloudflare R2 image links
+const firstImage = "https://pub-5198d9dd3dff461391afee174b2cf51e.r2.dev/1770440424619.png";
+
+const secondImage = "https://pub-5198d9dd3dff461391afee174b2cf51e.r2.dev/Picsart_26-02-07_11-07-40-037.jpg";
+
+const screen = document.getElementById("screen");
+
+// show first image instantly
+screen.style.backgroundImage = `url(${firstImage})`;
+
+function showSecondImage(){
+    screen.style.backgroundImage = `url(${secondImage})`;
+}
+</script>
+
+</body>
+</html>
